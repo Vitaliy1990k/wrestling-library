@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рестлери</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Бібліотека Українського Рестлінгу</h1>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="wrestlers.html">Рестлери</a>
+            <a href="promotions.html">Промоушени</a>
+            <a href="events.html">Турніри</a>
+            <a href="#contacts">Контакти</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Рестлери</h2>
+        <input type="text" id="searchInput" placeholder="Пошук рестлера">
+
+        <div class="card-container">
+            <div class="card">
+                <a href="wrestlers/pepsi-kolya.html">
+                    <img src="images/wrestler1.jpg" alt="Рестлер 1">
+                    <h3 class="wrestler-name">Пепсі Коля</h3>
+                    <p>Чемпіон Київської області, ZERO-1 BELARUS.</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="wrestlers/jake-kobi.html">
+                    <img src="images/wrestler2.jpg" alt="Рестлер 2">
+                    <h3 class="wrestler-name">Джейк Коби</h3>
+                    <p>Українська легенда.</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="wrestlers/bvm.html">
+                    <img src="images/wrestler3.jpg" alt="Рестлер 3">
+                    <h3 class="wrestler-name">Біг Ван Маркус</h3>
+                    <p>МСМК по боксу. Чемпіон України з рестлінгу.</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="wrestlers/ronny-bravo.html">
+                    <img src="images/wrestler4.jpg" alt="Рестлер 4">
+                    <h3 class="wrestler-name">Ронні Браво</h3>
+                    <p>Чемпіон України з рестлінгу.</p>
+                </a>
+            </div>
+        </div>
+
+    </main>
+    <footer>
+        <p>© 2026 Бібліотека українського рестлінгу</p>
+    </footer>
+
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        searchInput.addEventListener("keyup", function(){
+            const filter = searchInput.value.toLowerCase();
+            const cards = document.querySelectorAll(".card");
+            cards.forEach(function(card){
+                const name = card.querySelector(".wrestler-name").textContent.toLowerCase();
+
+                if(name.includes(filter)){
+                    card.style.display = "block";
+                }
+                else{
+                    card.style.display = "none"
+                }
+            });
+        });
+    </script>
+</body>
+</html>
